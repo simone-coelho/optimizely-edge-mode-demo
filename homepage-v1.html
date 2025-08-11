@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edge Mode Demo - Variation A</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 600px;
+            text-align: center;
+            border: 3px solid #f5576c;
+        }
+        h1 {
+            color: #f5576c;
+            margin-bottom: 20px;
+            font-size: 2.5em;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        .version-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            margin: 20px 0;
+            font-size: 1.2em;
+            animation: glow 2s infinite;
+        }
+        @keyframes glow {
+            0% { box-shadow: 0 0 10px rgba(245, 87, 108, 0.5); }
+            50% { box-shadow: 0 0 20px rgba(245, 87, 108, 0.8); }
+            100% { box-shadow: 0 0 10px rgba(245, 87, 108, 0.5); }
+        }
+        .content {
+            color: #444;
+            line-height: 1.6;
+            margin: 20px 0;
+        }
+        .feature-box {
+            background: #fff5f7;
+            border-left: 4px solid #f5576c;
+            padding: 15px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        .debug-info {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f7f7f7;
+            border-radius: 10px;
+            text-align: left;
+        }
+        .debug-info h3 {
+            color: #f5576c;
+            margin-top: 0;
+        }
+        .debug-item {
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        .success-indicator {
+            color: #4CAF50;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Optimizely Edge Mode Demo</h1>
+        <div class="version-badge">✨ VARIATION A - PINK THEME ✨</div>
+        
+        <div class="content">
+            <p class="success-indicator">✅ Edge Mode is ACTIVE!</p>
+            <p>You're seeing <strong>VARIATION A</strong> of the homepage.</p>
+            
+            <div class="feature-box">
+                <h3>What's Different?</h3>
+                <ul>
+                    <li>🎨 Pink/Red gradient theme</li>
+                    <li>✨ Animated elements</li>
+                    <li>📊 Enhanced visual effects</li>
+                    <li>🎯 Personalized for engagement</li>
+                </ul>
+            </div>
+
+            <p>This content was served by Optimizely Edge Agent from an alternate URL!</p>
+        </div>
+
+        <div class="debug-info">
+            <h3>Debug Information</h3>
+            <div class="debug-item">📍 Requested URL: <span id="current-url"></span></div>
+            <div class="debug-item">🔄 Served From: homepage-v1.html</div>
+            <div class="debug-item">🍪 Visitor ID: <span id="visitor-id">Not Set</span></div>
+            <div class="debug-item">🔬 Variation: A (Pink Theme)</div>
+            <div class="debug-item">🎨 Theme: Pink/Red Gradient</div>
+            <div class="debug-item">⚡ Edge Mode: Active</div>
+            <div class="debug-item">⏰ Timestamp: <span id="timestamp"></span></div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('current-url').textContent = window.location.href;
+        document.getElementById('timestamp').textContent = new Date().toLocaleString();
+        
+        // Check for Optimizely cookies
+        const cookies = document.cookie.split(';');
+        const visitorCookie = cookies.find(c => c.includes('optly_edge_visitor_id'));
+        if (visitorCookie) {
+            document.getElementById('visitor-id').textContent = visitorCookie.split('=')[1];
+        }
+
+        // Add visual confirmation
+        console.log('%c🚀 VARIATION A LOADED', 'color: #f5576c; font-size: 20px; font-weight: bold;');
+    </script>
+</body>
+</html>

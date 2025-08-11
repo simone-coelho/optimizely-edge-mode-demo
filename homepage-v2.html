@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edge Mode Demo - Variation B</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 600px;
+            text-align: center;
+            border: 3px solid #00f2fe;
+            position: relative;
+            overflow: hidden;
+        }
+        .container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(0,242,254,0.1), transparent);
+            animation: shine 3s infinite;
+        }
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+        h1 {
+            color: #00a8cc;
+            margin-bottom: 20px;
+            font-size: 2.5em;
+            position: relative;
+            z-index: 1;
+        }
+        .version-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-weight: bold;
+            margin: 20px 0;
+            font-size: 1.2em;
+            position: relative;
+            z-index: 1;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .content {
+            color: #444;
+            line-height: 1.6;
+            margin: 20px 0;
+            position: relative;
+            z-index: 1;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .feature-card {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        .feature-icon {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        .debug-info {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f0f9ff;
+            border-radius: 10px;
+            text-align: left;
+            position: relative;
+            z-index: 1;
+        }
+        .debug-info h3 {
+            color: #00a8cc;
+            margin-top: 0;
+        }
+        .debug-item {
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        .success-indicator {
+            color: #00a8cc;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        .modern-badge {
+            display: inline-block;
+            background: #00f2fe;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8em;
+            margin-left: 10px;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⚡ Optimizely Edge Mode Demo</h1>
+        <div class="version-badge">🌊 VARIATION B - OCEAN THEME 🌊</div>
+        
+        <div class="content">
+            <p class="success-indicator">✅ Edge Mode is ACTIVE!</p>
+            <p>You're experiencing <strong>VARIATION B</strong> with enhanced features.</p>
+            
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <strong>Ocean Theme</strong>
+                    <p>Blue gradient design</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">✨</div>
+                    <strong>Modern Effects</strong>
+                    <p>Shine animations</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <strong>Responsive</strong>
+                    <p>Mobile optimized</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🚀</div>
+                    <strong>Performance</strong>
+                    <p>Edge cached</p>
+                </div>
+            </div>
+
+            <p>This variation includes <span class="modern-badge">NEW</span> features and optimizations!</p>
+        </div>
+
+        <div class="debug-info">
+            <h3>Debug Information</h3>
+            <div class="debug-item">📍 Requested URL: <span id="current-url"></span></div>
+            <div class="debug-item">🔄 Served From: homepage-v2.html</div>
+            <div class="debug-item">🍪 Visitor ID: <span id="visitor-id">Not Set</span></div>
+            <div class="debug-item">🔬 Variation: B (Ocean Theme)</div>
+            <div class="debug-item">🎨 Theme: Blue/Cyan Gradient</div>
+            <div class="debug-item">⚡ Edge Mode: Active</div>
+            <div class="debug-item">💾 Cache Status: <span id="cache-status">Unknown</span></div>
+            <div class="debug-item">⏰ Timestamp: <span id="timestamp"></span></div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('current-url').textContent = window.location.href;
+        document.getElementById('timestamp').textContent = new Date().toLocaleString();
+        
+        // Check for Optimizely cookies
+        const cookies = document.cookie.split(';');
+        const visitorCookie = cookies.find(c => c.includes('optly_edge_visitor_id'));
+        if (visitorCookie) {
+            document.getElementById('visitor-id').textContent = visitorCookie.split('=')[1];
+        }
+
+        // Check for cache headers (would need to be exposed by Edge Worker)
+        const cacheHeader = document.querySelector('meta[name="x-edge-cache"]');
+        if (cacheHeader) {
+            document.getElementById('cache-status').textContent = cacheHeader.content;
+        }
+
+        // Add visual confirmation
+        console.log('%c🌊 VARIATION B LOADED', 'color: #00f2fe; font-size: 20px; font-weight: bold;');
+    </script>
+</body>
+</html>

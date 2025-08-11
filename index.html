@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edge Mode Demo - Control</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 600px;
+            text-align: center;
+        }
+        h1 {
+            color: #764ba2;
+            margin-bottom: 20px;
+            font-size: 2.5em;
+        }
+        .version-badge {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        .content {
+            color: #444;
+            line-height: 1.6;
+            margin: 20px 0;
+        }
+        .debug-info {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f7f7f7;
+            border-radius: 10px;
+            text-align: left;
+        }
+        .debug-info h3 {
+            color: #667eea;
+            margin-top: 0;
+        }
+        .debug-item {
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 Optimizely Edge Mode Demo</h1>
+        <div class="version-badge">CONTROL VERSION</div>
+        
+        <div class="content">
+            <p>This is the <strong>CONTROL</strong> version of the homepage.</p>
+            <p>You're seeing this because:</p>
+            <ul style="text-align: left; display: inline-block;">
+                <li>You're in the control group</li>
+                <li>No experiment is active</li>
+                <li>Edge Mode is not intercepting</li>
+            </ul>
+        </div>
+
+        <div class="debug-info">
+            <h3>Debug Information</h3>
+            <div class="debug-item">📍 URL: <span id="current-url"></span></div>
+            <div class="debug-item">🍪 Visitor ID: <span id="visitor-id">Not Set</span></div>
+            <div class="debug-item">🔬 Variation: Control</div>
+            <div class="debug-item">🎨 Theme: Purple Gradient</div>
+            <div class="debug-item">⏰ Timestamp: <span id="timestamp"></span></div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('current-url').textContent = window.location.href;
+        document.getElementById('timestamp').textContent = new Date().toLocaleString();
+        
+        // Check for Optimizely cookies
+        const cookies = document.cookie.split(';');
+        const visitorCookie = cookies.find(c => c.includes('optly_edge_visitor_id'));
+        if (visitorCookie) {
+            document.getElementById('visitor-id').textContent = visitorCookie.split('=')[1];
+        }
+    </script>
+</body>
+</html>

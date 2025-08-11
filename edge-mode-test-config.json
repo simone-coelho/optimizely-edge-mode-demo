@@ -1,0 +1,160 @@
+{
+  "testScenarios": [
+    {
+      "name": "Control Group",
+      "description": "Visitor sees control version",
+      "flagConfiguration": {
+        "flagKey": "edge_mode_demo",
+        "variation": "off",
+        "variables": {
+          "cdnVariationSettings": {
+            "isControlVariation": "true"
+          }
+        }
+      },
+      "expectedResult": {
+        "theme": "Purple gradient",
+        "title": "CONTROL VERSION",
+        "servedFrom": "index.html"
+      }
+    },
+    {
+      "name": "Variation A - Pink Theme",
+      "description": "50% of visitors see pink theme variation",
+      "flagConfiguration": {
+        "flagKey": "edge_mode_demo",
+        "variation": "variation_a",
+        "variables": {
+          "cdnVariationSettings": {
+            "cdnExperimentURL": "/*",
+            "cdnResponseURL": "https://[ORIGIN]/homepage-v1.html",
+            "forwardRequestToOrigin": "false",
+            "cacheRequestToOrigin": "true",
+            "cacheKey": "variation_a",
+            "cacheTTL": 3600,
+            "isControlVariation": "false"
+          }
+        }
+      },
+      "expectedResult": {
+        "theme": "Pink/Red gradient",
+        "title": "VARIATION A - PINK THEME",
+        "servedFrom": "homepage-v1.html",
+        "animations": true
+      }
+    },
+    {
+      "name": "Variation B - Ocean Theme",
+      "description": "50% of visitors see ocean theme variation",
+      "flagConfiguration": {
+        "flagKey": "edge_mode_demo",
+        "variation": "variation_b",
+        "variables": {
+          "cdnVariationSettings": {
+            "cdnExperimentURL": "/*",
+            "cdnResponseURL": "https://[ORIGIN]/homepage-v2.html",
+            "forwardRequestToOrigin": "false",
+            "cacheRequestToOrigin": "true",
+            "cacheKey": "variation_b",
+            "cacheTTL": 3600,
+            "isControlVariation": "false"
+          }
+        }
+      },
+      "expectedResult": {
+        "theme": "Blue/Cyan gradient",
+        "title": "VARIATION B - OCEAN THEME",
+        "servedFrom": "homepage-v2.html",
+        "modernLayout": true
+      }
+    }
+  ],
+  "testCases": [
+    {
+      "id": "edge-mode-001",
+      "name": "New visitor bucketing",
+      "steps": [
+        "1. Clear all cookies",
+        "2. Request / without visitor ID",
+        "3. Verify visitor ID is generated",
+        "4. Verify consistent variation served",
+        "5. Verify cookie is set"
+      ],
+      "validation": [
+        "X-Optimizely-Edge-Mode: active",
+        "X-Optimizely-Visitor-Id header present",
+        "Set-Cookie with optly_edge_visitor_id",
+        "Consistent theme on refresh"
+      ]
+    },
+    {
+      "id": "edge-mode-002",
+      "name": "Visitor stickiness",
+      "steps": [
+        "1. Make initial request",
+        "2. Note variation served",
+        "3. Make 10 subsequent requests with same visitor ID",
+        "4. Verify same variation every time"
+      ],
+      "validation": [
+        "Same variation for all requests",
+        "Cache HIT after first request",
+        "No variation drift"
+      ]
+    },
+    {
+      "id": "edge-mode-003",
+      "name": "Forced variation override",
+      "steps": [
+        "1. Request with forced decision header",
+        "2. Force variation_a",
+        "3. Verify pink theme served",
+        "4. Force variation_b",
+        "5. Verify ocean theme served"
+      ],
+      "validation": [
+        "Forced variation always served",
+        "Override natural bucketing",
+        "Headers indicate forced decision"
+      ]
+    },
+    {
+      "id": "edge-mode-004",
+      "name": "Cache behavior",
+      "steps": [
+        "1. Clear cache",
+        "2. First request - expect MISS",
+        "3. Second request - expect HIT",
+        "4. Wait for TTL expiry",
+        "5. Next request - expect MISS"
+      ],
+      "validation": [
+        "X-Edge-Cache header present",
+        "Cache key includes variation",
+        "TTL respected"
+      ]
+    },
+    {
+      "id": "edge-mode-005",
+      "name": "URL preservation",
+      "steps": [
+        "1. Request /",
+        "2. Verify URL stays as /",
+        "3. Verify content from alternate source",
+        "4. Check browser URL bar unchanged"
+      ],
+      "validation": [
+        "URL remains original",
+        "Content from cdnResponseURL",
+        "No redirects"
+      ]
+    }
+  ],
+  "curlExamples": {
+    "newVisitor": "curl -v http://localhost:8787/",
+    "withVisitorId": "curl -v http://localhost:8787/ -H 'X-Optimizely-Visitor-Id: test-visitor-123'",
+    "forceVariationA": "curl -v http://localhost:8787/ -H 'X-Optimizely-SDK-Key: [SDK_KEY]' -H 'X-Optimizely-Forced-Decisions: {\"edge_mode_demo\":{\"variationKey\":\"variation_a\"}}'",
+    "forceVariationB": "curl -v http://localhost:8787/ -H 'X-Optimizely-SDK-Key: [SDK_KEY]' -H 'X-Optimizely-Forced-Decisions: {\"edge_mode_demo\":{\"variationKey\":\"variation_b\"}}'",
+    "withCookies": "curl -v http://localhost:8787/ -H 'Cookie: optly_edge_visitor_id=test-visitor-123'"
+  }
+}
